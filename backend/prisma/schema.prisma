@@ -1,0 +1,107 @@
+// Prisma schema for AI Training Marketplace
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Users ──────────────────────────────────────────────
+
+model User {
+  id         String   @id @default(cuid())
+  wallet     String   @unique
+  role       Role     @default(DEVELOPER)
+  reputation Int      @default(50)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  trainingJobs  TrainingJob[]
+  workerNode    WorkerNode?
+  contributions Contribution[]
+  rewards       Reward[]
+}
+
+enum Role {
+  DEVELOPER
+  GPU_PROVIDER
+  DATA_CONTRIBUTOR
+  ADMIN
+}
+
+// ─── Training Jobs ──────────────────────────────────────
+
+model TrainingJob {
+  id          String    @id @default(cuid())
+  modelCID    String    // IPFS CID of the initial model
+  configCID   String    // IPFS CID of training config
+  resultCID   String?   // IPFS CID of trained model
+  status      JobStatus @default(OPEN)
+  budget      Float     // Token amount locked
+  minNodes    Int       @default(2)
+  maxRounds   Int       @default(5)
+  chainJobId  Int?      // On-chain job ID
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  developerId   String
+  developer     User           @relation(fields: [developerId], references: [id])
+  contributions Contribution[]
+}
+
+enum JobStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+// ─── Worker Nodes ───────────────────────────────────────
+
+model WorkerNode {
+  id           String     @id @default(cuid())
+  gpuModel     String
+  vram         String
+  cudaCores    Int?
+  status       NodeStatus @default(ACTIVE)
+  registeredAt DateTime   @default(now())
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+enum NodeStatus {
+  ACTIVE
+  INACTIVE
+  TRAINING
+}
+
+// ─── Contributions ──────────────────────────────────────
+
+model Contribution {
+  id           String   @id @default(cuid())
+  updateCID    String   // IPFS CID of model update
+  computeScore Int      @default(0)
+  verified     Boolean  @default(false)
+  submittedAt  DateTime @default(now())
+
+  jobId  String
+  job    TrainingJob @relation(fields: [jobId], references: [id])
+  userId String
+  user   User        @relation(fields: [userId], references: [id])
+}
+
+// ─── Rewards ────────────────────────────────────────────
+
+model Reward {
+  id        String   @id @default(cuid())
+  amount    Float
+  txHash    String?
+  claimedAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}

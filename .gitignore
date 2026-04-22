@@ -1,0 +1,68 @@
+# ─── Dependencies ────────────────────────────────────
+node_modules/
+__pycache__/
+*.pyc
+.pnp.*
+.yarn/
+
+# ─── Build Outputs ───────────────────────────────────
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# ─── Blockchain Artifacts ────────────────────────────
+blockchain/artifacts/
+blockchain/cache/
+blockchain/typechain-types/
+
+# ─── Environment Variables ───────────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ─── Database ────────────────────────────────────────
+*.db
+*.sqlite
+backend/prisma/migrations/
+
+# ─── Docker Volumes ──────────────────────────────────
+pgdata/
+ipfsdata/
+data/
+
+# ─── IDE / Editor ────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── Python ──────────────────────────────────────────
+*.egg-info/
+venv/
+.venv/
+*.pyo
+
+# ─── Logs ────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── OS Files ────────────────────────────────────────
+.DS_Store
+Desktop.ini
+Thumbs.db
+ehthumbs.db
+
+# ─── Misc ────────────────────────────────────────────
+*.tgz
+coverage/
+.nyc_output/

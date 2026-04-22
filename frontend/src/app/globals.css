@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Dark Theme ─────────────────────────────────── */
+
+:root {
+  --bg-primary:    #0a0812;
+  --bg-secondary:  #0f0d1a;
+  --bg-surface:    #1e1b2e;
+  --bg-elevated:   #252238;
+  --text-primary:  #e8e6f0;
+  --text-secondary:#9d99b0;
+  --accent-purple: #6366f1;
+  --accent-green:  #10b981;
+  --accent-blue:   #3b82f6;
+  --border-color:  rgba(99, 102, 241, 0.15);
+  --glow-color:    rgba(99, 102, 241, 0.25);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-purple);
+  border-radius: 3px;
+}
+
+/* ─── Glass Card ──────────────────────────────────────── */
+
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-xl border border-white/5;
+    background: linear-gradient(
+      135deg,
+      rgba(30, 27, 46, 0.8) 0%,
+      rgba(15, 13, 26, 0.9) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(99, 102, 241, 0.3),
+      transparent
+    );
+  }
+
+  .glass-card:hover {
+    border-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.08);
+  }
+
+  /* ─── Gradient Text ───────────────────────────────────── */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #818cf8, #6366f1, #a78bfa);
+  }
+
+  .gradient-text-green {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #34d399, #10b981, #059669);
+  }
+
+  /* ─── Buttons ─────────────────────────────────────────── */
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300;
+    @apply border border-primary-500/30 text-primary-300;
+    background: rgba(99, 102, 241, 0.08);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.5);
+  }
+
+  /* ─── Status Badges ───────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-active {
+    @apply badge text-emerald-300;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+
+  .badge-inactive {
+    @apply badge text-red-300;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .badge-pending {
+    @apply badge text-amber-300;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .badge-completed {
+    @apply badge text-blue-300;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+  }
+
+  /* ─── Stat Card ───────────────────────────────────────── */
+  .stat-card {
+    @apply glass-card p-6;
+  }
+
+  .stat-card .stat-value {
+    @apply text-3xl font-bold tracking-tight;
+  }
+
+  .stat-card .stat-label {
+    @apply text-sm text-gray-400 mt-1;
+  }
+
+  /* ─── Form Inputs ─────────────────────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border transition-all duration-300;
+    @apply bg-surface-900/50 border-white/10 text-white;
+    @apply placeholder-gray-500;
+    @apply focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/30;
+  }
+
+  .input-label {
+    @apply block text-sm font-medium text-gray-300 mb-2;
+  }
+}
+
+/* ─── Mesh Gradient Background ────────────────────────── */
+
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
+}
+
+/* ─── Animations ──────────────────────────────────────── */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    rgba(99, 102, 241, 0.1) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
